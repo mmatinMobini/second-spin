@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-27
+
+- Add SemVer release tooling, footer version pill, GitHub Actions CI and branching/versioning docs
+
 ## [1.0.0] — 2026-12-27
 
 ### Added
