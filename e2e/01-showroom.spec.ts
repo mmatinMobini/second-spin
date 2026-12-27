@@ -1,4 +1,11 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { test, expect } from '@playwright/test';
+
+// The footer shows the version from package.json, so this assertion stays true across releases.
+const { version: appVersion } = JSON.parse(
+  readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8'),
+) as { version: string };
 
 test.describe('showroom & browse (guest)', () => {
   test('the hero, 3D ring and fresh finds load', async ({ page }) => {
@@ -23,6 +30,9 @@ test.describe('showroom & browse (guest)', () => {
     await expect(fresh.locator('.listing-card')).toHaveCount(9);
     await expect(fresh.locator('.listing-card-title').first()).toHaveText('Walnut & mustard bouclé lounge chair');
     await expect(fresh.locator('.listing-card-title').last()).toHaveText('Bundle of six bronze-age comics');
+
+    // The running app version is shown in the footer.
+    await expect(page.locator('.site-footer .footer-version')).toHaveText(`v${appVersion}`);
 
     expect(pageErrors).toEqual([]);
   });

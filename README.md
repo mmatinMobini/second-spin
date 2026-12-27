@@ -73,10 +73,12 @@ npm start       # Express serves the API, uploads and dist/ on http://localhost:
 | `npm run dev` | API (`tsx watch server/index.ts`) + Vite dev server together |
 | `npm run build` | Type-check client & server, then build the client into `dist/` |
 | `npm start` | Serve API + uploads + `dist/` from Express on port 8787 |
-| `npm run typecheck` | `tsc --noEmit` for the app and the server |
+| `npm run typecheck` | `tsc --noEmit` for the app, the server and the release scripts |
 | `npm run lint` | ESLint 10 (flat config, TypeScript + React Hooks rules) |
-| `npm test` | Vitest + Supertest API suite (16 tests, in-memory database) |
+| `npm test` | Vitest suites (16 API + 28 release-tooling tests, in-memory database) |
 | `npm run test:e2e` | Playwright suite in real Chrome (10 tests) |
+| `npm run release:patch` · `release:minor` · `release:major` | Cut a release: checks, version bump, changelog entry, commit, tag, push and GitHub Release |
+| `npm run release -- <patch\|minor\|major\|X.Y.Z> [flags]` | Same, with an explicit bump; supports `--dry-run`, `--no-push`, `--skip-checks`, `-m` |
 
 ### End-to-end tests
 
@@ -97,6 +99,63 @@ npm start       # Express serves the API, uploads and dist/ on http://localhost:
 | `SECOND_SPIN_API` | `http://localhost:8787` | Vite dev proxy target |
 
 To reset the demo, stop the server and delete `data/` and `uploads/`; the next start re-seeds the market.
+
+---
+
+## Branching & versioning
+
+Second Spin uses a small Git Flow-style model so every change or redesign ships as a clear, numbered version:
+
+| Branch | Purpose |
+| --- | --- |
+| `main` | Stable line. Every commit on `main` is a release, tagged `vX.Y.Z` and published as a GitHub Release. |
+| `develop` | Integration branch for the next release. Feature, fix and redesign branches merge here first. |
+| `feature/<name>`, `fix/<name>` | Short-lived branches cut from `develop`, merged back with `--no-ff` and deleted once merged. |
+
+A typical change or redesign:
+
+```bash
+git switch develop && git pull
+git switch -c feature/gallery-redesign
+# ...make the change, commit, push...
+gh pr create --base develop          # CI runs lint, typecheck, tests, build and e2e
+gh pr merge --merge --delete-branch  # merge the feature into develop
+
+# Cut the release from main
+git switch main && git pull
+git merge --no-ff develop && git push origin main
+npm run release:minor -- -m "Redesign the gallery showroom"
+```
+
+### Versioning
+
+The version lives in **`package.json`** (mirrored in `package-lock.json`) and follows [Semantic Versioning](https://semver.org) (`MAJOR.MINOR.PATCH`). Pick the bump that matches the work:
+
+| Kind of change | Command | Example |
+| --- | --- | --- |
+| Bug fix, copy tweak, small polish | `npm run release:patch -- -m "Fix bag total rounding"` | `1.1.0` → `1.1.1` |
+| New feature, view redesign, new integration | `npm run release:minor -- -m "Redesign the showroom hero"` | `1.1.1` → `1.2.0` |
+| Breaking rework of the API, data model or whole design language | `npm run release:major -- -m "Second Spin 2.0"` | `1.2.0` → `2.0.0` |
+| Explicit version (must be higher than the current one) | `npm run release -- 2.5.0 -m "…"` | any → `2.5.0` |
+
+What a release command does:
+
+1. Refuses to run on a dirty working tree or a detached HEAD.
+2. Runs `npm run lint`, `npm test` and `npm run build` (skip with `--skip-checks`).
+3. Bumps `package.json` + `package-lock.json` and inserts a dated section at the top of `CHANGELOG.md` built from your `-m` message (multi-line text becomes bullet points).
+4. Commits `chore(release): vX.Y.Z` and creates an annotated tag `vX.Y.Z`.
+5. Pushes the current branch and the tag atomically; if the push is rejected, the local commit and tag are rolled back so you can simply retry.
+6. Creates a GitHub Release for the tag with `gh release create` (when `origin` is a GitHub remote and `gh` is signed in).
+
+Handy flags: `--dry-run` (print the plan without changing anything), `--no-push` (commit and tag locally only), `--skip-checks` (skip step 2). After releasing from `main`, bring `develop` up to date:
+
+```bash
+git switch develop && git merge --no-ff main && git push origin develop
+```
+
+The running version is shown in the site footer (`v1.2.0`), injected from `package.json` at build time as `__APP_VERSION__`. The e2e suite checks that the footer matches `package.json`, so it stays in sync automatically across releases.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every branch push and pull request: lint, typecheck, unit tests and build, then the Playwright e2e suite in Chrome. Uploaded e2e artifacts are kept for 7 days on failure.
 
 ---
 
@@ -125,7 +184,12 @@ src/                 React 19 + Vite client
   lib/               Fetch wrapper (api.ts), formatting helpers (format.ts)
   styles/            Design tokens + layered CSS (base, layout, stage, views…)
 public/seed/         Nine hand-drawn SVG illustrations for the seeded finds
+scripts/             Release tooling (run directly by Node 24's TypeScript support)
+  release.ts         npm run release:* — checks, bump, changelog, commit, tag, push, GitHub Release
+  release-lib.ts     Pure SemVer/changelog/notes helpers, covered by release.test.ts
 e2e/                 Playwright specs, fixtures and global setup
+.github/workflows/   CI workflow (lint, typecheck, tests, build, e2e)
+CHANGELOG.md         Release history in Keep a Changelog format
 ```
 
 ### API overview
