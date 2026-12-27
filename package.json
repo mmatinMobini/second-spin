@@ -21,7 +21,8 @@
     "release": "node scripts/release.ts",
     "release:patch": "node scripts/release.ts patch",
     "release:minor": "node scripts/release.ts minor",
-    "release:major": "node scripts/release.ts major"
+    "release:major": "node scripts/release.ts major",
+    "release:plan": "node scripts/release-plan.ts"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^6.0.1",

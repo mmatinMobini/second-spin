@@ -39,6 +39,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:e2e
+      - name: End-to-end tests (browser-only demo build)
+        run: npm run test:e2e:demo
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
