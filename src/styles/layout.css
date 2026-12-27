@@ -3,6 +3,57 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
+   Browser demo notice (only rendered in the static GitHub Pages build)
+   -------------------------------------------------------------------------- */
+
+.demo-bar {
+  background: var(--ink);
+  color: var(--ink-inverse);
+  font-size: 0.82rem;
+}
+
+.demo-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  padding-block: 0.5rem;
+  text-align: center;
+}
+
+.demo-bar p {
+  line-height: 1.45;
+}
+
+.demo-bar strong {
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+
+.demo-bar-reset {
+  padding: 0.24rem 0.72rem;
+  border: 1px solid rgba(255, 246, 232, 0.32);
+  border-radius: var(--radius-pill);
+  color: #ffe9c4;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+.demo-bar-reset:hover {
+  background: rgba(255, 246, 232, 0.14);
+  color: #fff;
+}
+
+.demo-bar-reset:focus-visible {
+  outline-color: var(--focus-inverse);
+}
+
+/* --------------------------------------------------------------------------
    Header
    -------------------------------------------------------------------------- */
 

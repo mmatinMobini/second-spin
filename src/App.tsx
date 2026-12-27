@@ -10,7 +10,7 @@ import { MobileNav } from './components/MobileNav';
 import { OrderSuccessModal } from './components/OrderSuccessModal';
 import { Toasts } from './components/Toasts';
 import { usePrefersReducedMotion } from './hooks/useMedia';
-import { api, ApiError, getStoredToken, setStoredToken } from './lib/api';
+import { api, ApiError, getStoredToken, IS_DEMO_MODE, resetDemoData, setStoredToken } from './lib/api';
 import { firstName } from './lib/format';
 import type {
   AuthModalState,
@@ -432,6 +432,14 @@ export default function App() {
     navigate('showroom');
   }, [navigate, pushToast]);
 
+  const handleResetDemo = useCallback(() => {
+    resetDemoData();
+    setStoredToken(null);
+    commitBag([]);
+    window.location.hash = '#/showroom';
+    window.location.reload();
+  }, [commitBag]);
+
   // ---------------------------------------------------------------------------
   // Selling
   // ---------------------------------------------------------------------------
@@ -463,6 +471,20 @@ export default function App() {
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
+
+      {IS_DEMO_MODE && (
+        <div className="demo-bar" role="note">
+          <div className="container demo-bar-inner">
+            <p>
+              <strong>Browser demo</strong> — accounts, listings and photos stay in this browser. Checkout is
+              simulated.
+            </p>
+            <button type="button" className="demo-bar-reset" onClick={handleResetDemo}>
+              Reset demo data
+            </button>
+          </div>
+        </div>
+      )}
 
       <Header
         view={view}

@@ -1,35 +1,17 @@
 import type { AuthResponse, AuthUser, Listing, Order } from '../../shared/types';
+import { ApiError } from './api-error';
+import type { ApiClient } from './api-contract';
+import { createDemoApi } from './demoApi';
+import { getStoredToken } from './token';
 
-export const TOKEN_STORAGE_KEY = 'secondspin.token';
+export { ApiError } from './api-error';
+export { getStoredToken, setStoredToken, TOKEN_STORAGE_KEY } from './token';
 
-export function getStoredToken(): string | null {
-  try {
-    return window.localStorage.getItem(TOKEN_STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-export function setStoredToken(token: string | null): void {
-  try {
-    if (token) window.localStorage.setItem(TOKEN_STORAGE_KEY, token);
-    else window.localStorage.removeItem(TOKEN_STORAGE_KEY);
-  } catch {
-    // Storage can be unavailable in private browsing; the session simply won't persist.
-  }
-}
-
-export class ApiError extends Error {
-  readonly status: number;
-  readonly fields?: Record<string, string>;
-
-  constructor(status: number, message: string, fields?: Record<string, string>) {
-    super(message);
-    this.name = 'ApiError';
-    this.status = status;
-    this.fields = fields;
-  }
-}
+/**
+ * True for `vite --mode demo` / `npm run build:demo`: the GitHub Pages build
+ * that runs entirely in the visitor's browser with no API server.
+ */
+export const IS_DEMO_MODE = import.meta.env.MODE === 'demo';
 
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
@@ -72,7 +54,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   return payload as T;
 }
 
-export const api = {
+const liveApi: ApiClient = {
   login(email: string, password: string) {
     return request<AuthResponse>('/api/auth/login', { method: 'POST', body: { email, password } });
   },
@@ -110,3 +92,13 @@ export const api = {
     return request<{ orders: Order[] }>('/api/me/orders');
   },
 };
+
+const demoApi = IS_DEMO_MODE ? createDemoApi() : null;
+
+/** The app's backend: browser-only in demo mode, Express + SQLite otherwise. */
+export const api: ApiClient = demoApi ?? liveApi;
+
+/** Wipes the browser-only demo market. No-op in the full-stack build. */
+export function resetDemoData(): void {
+  demoApi?.reset();
+}
