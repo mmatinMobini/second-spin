@@ -2,10 +2,15 @@ import { describe, expect, it } from 'vitest';
 import {
   bumpVersion,
   compareVersions,
+  inferBumpFromCommits,
   insertChangelogEntry,
+  isBreakingCommit,
+  isReleaseCommit,
   localDateStamp,
+  parseConventionalCommit,
   parseGitHubSlug,
   parseVersion,
+  releaseMessageFromCommits,
   releaseNotes,
 } from './release-lib.ts';
 
@@ -174,5 +179,142 @@ describe('releaseNotes', () => {
 
 **Changelog:** https://github.com/mmatinMobini/second-spin/blob/main/CHANGELOG.md
 `);
+  });
+});
+
+describe('parseConventionalCommit', () => {
+  it('reads type, scope, breaking marker and description', () => {
+    expect(parseConventionalCommit('feat(demo): add browser demo')).toEqual({
+      type: 'feat',
+      scope: 'demo',
+      breaking: false,
+      description: 'add browser demo',
+    });
+    expect(parseConventionalCommit('fix: correct bag total')).toEqual({
+      type: 'fix',
+      scope: null,
+      breaking: false,
+      description: 'correct bag total',
+    });
+    expect(parseConventionalCommit('feat(api)!: drop v1 routes')).toEqual({
+      type: 'feat',
+      scope: 'api',
+      breaking: true,
+      description: 'drop v1 routes',
+    });
+  });
+
+  it.each([
+    'Merge branch "develop" into main',
+    'Update README',
+    'feat missing colon',
+    'feat:',
+    '',
+  ])('returns null for %j', (subject) => {
+    expect(parseConventionalCommit(subject)).toBeNull();
+  });
+});
+
+describe('isReleaseCommit', () => {
+  it('recognises release commits in any case', () => {
+    expect(isReleaseCommit('chore(release): v1.2.0')).toBe(true);
+    expect(isReleaseCommit('Chore(Release): v2.0.0')).toBe(true);
+    expect(isReleaseCommit('feat: release notes page')).toBe(false);
+  });
+});
+
+describe('isBreakingCommit', () => {
+  it('detects the ! marker and BREAKING CHANGE footers', () => {
+    expect(isBreakingCommit({ subject: 'feat!: new checkout' })).toBe(true);
+    expect(isBreakingCommit({ subject: 'refactor(api): tidy', body: 'BREAKING CHANGE: order ids are now strings' })).toBe(
+      true,
+    );
+    expect(isBreakingCommit({ subject: 'chore: tidy', body: 'Details.\n\nBREAKING-CHANGE: old routes removed' })).toBe(
+      true,
+    );
+    expect(isBreakingCommit({ subject: 'fix: small bug', body: 'No breaking changes here.' })).toBe(false);
+    expect(isBreakingCommit({ subject: 'docs: mention breaking change', body: 'BREAKING CHANGE: not really' })).toBe(
+      true,
+    );
+  });
+});
+
+describe('inferBumpFromCommits', () => {
+  it('picks the highest bump across all commits since the last tag', () => {
+    expect(inferBumpFromCommits([{ subject: 'fix: correct total' }, { subject: 'feat(demo): add demo mode' }])).toBe(
+      'minor',
+    );
+    expect(
+      inferBumpFromCommits([
+        { subject: 'feat(demo): add demo mode' },
+        { subject: 'fix: correct total' },
+        { subject: 'chore: tidy scripts' },
+      ]),
+    ).toBe('minor');
+    expect(inferBumpFromCommits([{ subject: 'fix: correct total' }, { subject: 'docs: update readme' }])).toBe('patch');
+  });
+
+  it('lets a breaking change win over features and fixes', () => {
+    expect(
+      inferBumpFromCommits([
+        { subject: 'feat: new showroom' },
+        { subject: 'refactor(core)!: replace listing ids' },
+        { subject: 'fix: typo' },
+      ]),
+    ).toBe('major');
+    expect(
+      inferBumpFromCommits([
+        { subject: 'feat: new showroom' },
+        { subject: 'chore: cleanup', body: 'BREAKING CHANGE: data format changed' },
+      ]),
+    ).toBe('major');
+  });
+
+  it('treats non-conventional commits as patches', () => {
+    expect(inferBumpFromCommits([{ subject: 'Update README' }])).toBe('patch');
+    expect(inferBumpFromCommits([{ subject: 'chore: bump deps' }])).toBe('patch');
+  });
+
+  it('ignores merges, release commits and empty ranges', () => {
+    expect(inferBumpFromCommits([])).toBeNull();
+    expect(
+      inferBumpFromCommits([
+        { subject: "Merge branch 'develop' into main" },
+        { subject: 'chore(release): v1.1.0' },
+      ]),
+    ).toBeNull();
+    expect(
+      inferBumpFromCommits([
+        { subject: 'chore(release): v1.1.0' },
+        { subject: "Merge branch 'develop' into main" },
+        { subject: 'feat: auto releases' },
+      ]),
+    ).toBe('minor');
+  });
+});
+
+describe('releaseMessageFromCommits', () => {
+  it('turns conventional commits into tidy, deduplicated bullets', () => {
+    const message = releaseMessageFromCommits([
+      { subject: 'feat(demo): add browser-only demo mode' },
+      { subject: 'fix: keep bag in sync' },
+      { subject: 'fix: keep bag in sync' },
+      { subject: "Merge branch 'develop' into main" },
+      { subject: 'chore(release): v1.1.0' },
+      { subject: 'Update README' },
+    ]);
+    expect(message).toBe(
+      ['Add browser-only demo mode', 'Keep bag in sync', 'Update README'].join('\n'),
+    );
+  });
+
+  it('flags breaking changes and returns an empty string when nothing qualifies', () => {
+    expect(
+      releaseMessageFromCommits([
+        { subject: 'feat(api)!: remove legacy routes' },
+        { subject: 'chore: migrate', body: 'BREAKING CHANGE: new schema' },
+      ]),
+    ).toBe('**Breaking:** Remove legacy routes\n**Breaking:** Migrate');
+    expect(releaseMessageFromCommits([{ subject: 'chore(release): v1.2.0' }])).toBe('');
   });
 });
