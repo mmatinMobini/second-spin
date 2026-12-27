@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-27
+
+- Document automatic releases and the GitHub Pages demo
+- Auto-release main after green CI and deploy Pages
+- Infer SemVer bumps from Conventional Commits
+- Add browser-only demo market for static builds
+
 ## [1.1.0] — 2026-12-27
 
 - Add SemVer release tooling, footer version pill, GitHub Actions CI and branching/versioning docs
