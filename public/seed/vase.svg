@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Speckled terracotta vase with pampas grass">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8E9D2"/>
+      <stop offset="1" stop-color="#EFD0B2"/>
+    </linearGradient>
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B65734"/>
+      <stop offset="0.32" stop-color="#E0885C"/>
+      <stop offset="0.6" stop-color="#CC6A42"/>
+      <stop offset="1" stop-color="#8F3F22"/>
+    </linearGradient>
+    <linearGradient id="glaze" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E6D5BB"/>
+      <stop offset="0.35" stop-color="#FFF8EA"/>
+      <stop offset="0.72" stop-color="#F1E3CC"/>
+      <stop offset="1" stop-color="#C7B091"/>
+    </linearGradient>
+    <linearGradient id="plume" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#C99B62"/>
+      <stop offset="0.6" stop-color="#F3DDB9"/>
+      <stop offset="1" stop-color="#FFF3DE"/>
+    </linearGradient>
+    <pattern id="speckle" width="46" height="46" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="9" r="2.4" fill="#6F2E16" opacity="0.45"/>
+      <circle cx="27" cy="4" r="1.6" fill="#FFE5C4" opacity="0.55"/>
+      <circle cx="38" cy="22" r="2.8" fill="#6F2E16" opacity="0.36"/>
+      <circle cx="14" cy="31" r="1.8" fill="#6F2E16" opacity="0.4"/>
+      <circle cx="31" cy="39" r="2.2" fill="#FFE5C4" opacity="0.5"/>
+      <circle cx="5" cy="42" r="1.4" fill="#FFE5C4" opacity="0.45"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="470" r="286" fill="#F2D8AF" opacity="0.65"/>
+  <circle cx="400" cy="470" r="286" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- pampas stems -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M394 452 C378 392 340 328 286 270" stroke="#B58A57" stroke-width="8"/>
+    <path d="M402 452 C410 376 446 296 496 218" stroke="#C19A66" stroke-width="8"/>
+    <path d="M410 452 C438 398 500 348 574 318" stroke="#B58A57" stroke-width="7"/>
+    <path d="M388 452 C356 404 314 380 258 356" stroke="#C19A66" stroke-width="6"/>
+  </g>
+  <!-- plumes -->
+  <g fill="url(#plume)">
+    <ellipse cx="300" cy="276" rx="58" ry="112" transform="rotate(-38 300 276)"/>
+    <ellipse cx="340" cy="322" rx="40" ry="84" transform="rotate(-30 340 322)" opacity="0.8"/>
+    <ellipse cx="486" cy="232" rx="56" ry="122" transform="rotate(26 486 232)"/>
+    <ellipse cx="452" cy="290" rx="36" ry="82" transform="rotate(18 452 290)" opacity="0.82"/>
+    <ellipse cx="548" cy="320" rx="42" ry="94" transform="rotate(58 548 320)"/>
+    <ellipse cx="286" cy="352" rx="34" ry="78" transform="rotate(-68 286 352)" opacity="0.9"/>
+  </g>
+  <g fill="none" stroke="#FFF7E7" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <path d="M270 220 C290 250 304 280 320 310"/><path d="M500 170 C486 210 478 240 462 278"/>
+    <path d="M580 282 C556 300 542 316 524 338"/><path d="M254 330 C270 350 282 364 300 380"/>
+  </g>
+
+  <!-- shadow -->
+  <ellipse cx="406" cy="822" rx="172" ry="32" fill="#65351C" opacity="0.22" filter="url(#soft)"/>
+
+  <!-- vase body -->
+  <path d="M348 452 C350 512 296 540 276 612 C252 694 302 782 344 830 L456 830 C498 782 548 694 524 612 C504 540 450 512 452 452 Z" fill="url(#clay)"/>
+  <path d="M348 452 C350 512 296 540 276 612 C252 694 302 782 344 830 L456 830 C498 782 548 694 524 612 C504 540 450 512 452 452 Z" fill="url(#speckle)" opacity="0.85"/>
+  <!-- glaze dip -->
+  <path d="M348 452 C350 512 296 540 276 612 C312 632 350 640 400 640 C450 640 488 632 524 612 C504 540 450 512 452 452 Z" fill="url(#glaze)"/>
+  <g fill="#9B7A55" opacity="0.42">
+    <circle cx="338" cy="540" r="2.4"/><circle cx="386" cy="572" r="2"/><circle cx="430" cy="538" r="2.6"/>
+    <circle cx="470" cy="580" r="1.8"/><circle cx="300" cy="592" r="2.2"/><circle cx="498" cy="548" r="1.8"/>
+    <circle cx="412" cy="602" r="1.6"/><circle cx="356" cy="600" r="1.7"/>
+  </g>
+  <path d="M292 630 C340 652 462 654 514 626" fill="none" stroke="#F2C49E" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+  <!-- rim -->
+  <ellipse cx="400" cy="452" rx="56" ry="16" fill="#F4E5CE"/>
+  <ellipse cx="400" cy="452" rx="40" ry="9" fill="#7F3E24"/>
+  <ellipse cx="400" cy="455" rx="34" ry="7" fill="#562616" opacity="0.8"/>
+  <!-- highlight -->
+  <path d="M318 584 C296 648 316 720 346 772" fill="none" stroke="#FFE2C6" stroke-width="14" stroke-linecap="round" opacity="0.42"/>
+  <path d="M484 610 C504 668 492 722 472 760" fill="none" stroke="#6E2B12" stroke-width="10" stroke-linecap="round" opacity="0.26"/>
+  <!-- tiny glaze crawl -->
+  <path d="M466 792 l10 -6 l8 7 l7 -3" fill="none" stroke="#6D3219" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+
+  <g fill="#FFF9F0">
+    <path d="M128 336 l7 20 20 7 -20 7 -7 20 -7 -20 -20 -7 20 -7z" opacity="0.92"/>
+    <path d="M678 258 l5 15 15 5 -15 5 -5 15 -5 -15 -15 -5 15 -5z" opacity="0.88"/>
+    <circle cx="660" cy="614" r="7" opacity="0.82"/>
+  </g>
+</svg>

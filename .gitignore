@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/
+uploads/
+test-results/
+playwright-report/
+.tmp-e2e-uploads/
+.tmp-*/
+*.log
+.DS_Store
+.env
+.env.*

@@ -1,0 +1,159 @@
+# Second Spin — The 3D thrift market
+
+**Good things deserve a second spin.** A full-stack marketplace for pre-loved furniture, fashion, retro tech and tiny treasures, where every find stands on its own plinth in a live 3D showroom ring — and anyone can sign up, list something of their own with photos, and sell it.
+
+> **Demo notice:** checkout is simulated. No payment provider is connected, no card details are collected and nothing ships. Everything else — accounts, listings, photo uploads, orders and sales — is stored for real in a local SQLite database.
+
+---
+
+## Quick start
+
+Requires **Node.js 24+** (the API uses Node's built-in `node:sqlite` module). Tested on Node 24.21 with npm 11.
+
+```bash
+npm install
+npm run dev
+```
+
+- Web app: <http://localhost:5173> (if that port is busy, Vite prints the next free port it picked)
+- API: <http://localhost:8787> (Vite proxies `/api` and `/uploads` to it)
+
+On first start the database is created at `data/second-spin.db` and seeded with 9 finds from 4 neighbours, plus the demo account:
+
+| Email | Password | What it is |
+| --- | --- | --- |
+| `demo@secondspin.app` | `demo1234` | The "Just exploring?" demo account, one click away inside the sign-in dialog |
+
+Seed sellers (`nina@`, `theo@`, `june@secondspin.app`) also exist so the showroom feels like a real market; you never need them to try the app.
+
+### Production-style run
+
+```bash
+npm run build   # type-check + Vite production build into dist/
+npm start       # Express serves the API, uploads and dist/ on http://localhost:8787
+```
+
+---
+
+## What you can do
+
+**Shop the 3D ring**
+- The homepage showroom renders every active find as a collectible card on a plinth around a rotating ring, built with React Three Fiber. Each listing gets category-coloured staging and a hand-modelled memento (chair, camera, lamp, sneaker, turntable…).
+- Flip with the arrow controls or keyboard arrow keys, click a plinth on the ring to bring it forward, toggle auto-spin, filter the ring by category, and open the detail drawer to read the story and add the find to your bag.
+- The ring pauses when a drawer, dialog or the mobile menu is open, stops rendering when scrolled out of view, and falls back to a flat card if WebGL is unavailable. With `prefers-reduced-motion: reduce` the scenes stop all idle motion and switch from a continuous loop to rendering on demand (only when the ring, preview or viewport changes).
+- Fresh listings appear as a regular card grid below the hero, where you can open any find directly.
+
+**Browse & search**
+- Full catalogue with free-text search (title, description, location, seller), category chips, condition filter and price/newest sorting.
+- Category links in the footer jump straight to a pre-filtered browse view (`#/browse?category=music`).
+
+**Sell your own things**
+- Go to **Sell a find** (or hit *Sell a find* in the hero / impact section). Signed-out visitors are invited to sign in or create an account right there.
+- The form collects 1–5 photos (click or drag-and-drop, pick the cover photo, remove photos), a title, category, condition, price, pickup location and description — with inline validation and live character/price feedback.
+- A sticky **live 3D stall preview** updates as you type: title, price and condition appear on the card, the category sets the plinth colour and memento, and your cover photo is mapped onto the card itself.
+- Publishing puts the find straight at the front of the 3D ring with a toast; the server is the source of truth for validation and file-type checks (magic bytes, size, count).
+
+**My stall (account)**
+- Two tabs: **My listings** (active, manually sold, and sold through an order) and **Purchases** (every demo order with its items and total).
+- Mark a listing as sold, relist it when plans change, or remove it after a confirmation dialog. Listings that were bought through an order are kept for the buyer's records and are locked from relisting/removal (the API returns `409`).
+- Session tokens are stored as SHA-256 digests; passwords are hashed with `scrypt`. When a session expires you are invited to sign in again, and a checkout that timed out picks up right where it left off.
+- If you sign in as the seller of a find that is already in your bag (for example the demo account's lamp), the bag stays open, explains why and disables checkout until you remove it.
+
+**Bag & demo checkout**
+- The bag lives in `localStorage` and is reconciled against the live market on every load: finds that sold in the meantime are removed with a friendly toast.
+- Checkout while signed out opens sign-in on top of the bag and continues automatically after you authenticate. You cannot buy your own listings.
+- A successful order marks every item sold, records the purchase for the buyer, locks the sale for the seller, shows a receipt and offers to jump to **Purchases**.
+
+---
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | API (`tsx watch server/index.ts`) + Vite dev server together |
+| `npm run build` | Type-check client & server, then build the client into `dist/` |
+| `npm start` | Serve API + uploads + `dist/` from Express on port 8787 |
+| `npm run typecheck` | `tsc --noEmit` for the app and the server |
+| `npm run lint` | ESLint 10 (flat config, TypeScript + React Hooks rules) |
+| `npm test` | Vitest + Supertest API suite (16 tests, in-memory database) |
+| `npm run test:e2e` | Playwright suite in real Chrome (10 tests) |
+
+### End-to-end tests
+
+`npm run test:e2e` boots its own API on port **8799** (with a fresh in-memory database and `.tmp-e2e-uploads/`) and its own Vite server on port **5183**, so it can run in parallel with `npm run dev`. It uses the installed Chrome channel (`channel: 'chrome'`), so no browser download is required, and it emulates `prefers-reduced-motion: reduce` so the 3D scenes render on demand and the suite stays fast on machines without a strong GPU. Specs are numbered and run in order with a single worker:
+
+1. `01-showroom` — hero, 3D canvas, ring controls, category filter, detail drawer, bag persistence, browse/search/sort and footer category links.
+2. `02-checkout` — guest adds a find, signs in with the demo account mid-checkout, lands on the receipt and Purchases tab; signing in as the seller of a bag item keeps it in the bag with an explanation; bag reconciliation drops stale finds.
+3. `03-sell` — new seller signs up at the Sell gate, validates the form, uploads two photos (and switches the cover), watches the preview, publishes, and finds the listing at the front of the ring and in My stall.
+4. `04-account` — stall gate, sign-in, mark sold → relist → remove (with confirmation), lock on order-backed sales, keyboard tabs and sign-out.
+
+### Environment variables
+
+| Variable | Default | Used by |
+| --- | --- | --- |
+| `PORT` | `8787` | API server |
+| `DATABASE_PATH` | `data/second-spin.db` | API server (`:memory:` works too) |
+| `UPLOAD_DIR` | `uploads/` | API server |
+| `SECOND_SPIN_API` | `http://localhost:8787` | Vite dev proxy target |
+
+To reset the demo, stop the server and delete `data/` and `uploads/`; the next start re-seeds the market.
+
+---
+
+## Project structure
+
+```
+shared/              Types + catalogue shared by client and server
+  catalog.ts         Categories, conditions, mementos, limits, demo account
+  types.ts           Listing, Order, AuthUser, API shapes
+server/              Express 5 API (TypeScript, run with tsx)
+  index.ts           Entry point (listens on PORT, graceful shutdown)
+  app.ts             createApp(): routes, uploads, static serving, errors
+  db.ts              Schema + first-run seeding (node:sqlite DatabaseSync)
+  repository.ts      SQL queries & transactions (users, listings, orders)
+  security.ts        scrypt password hashing, session tokens & digests
+  validation.ts      Field validation for auth, listings and orders
+  __tests__/         Vitest + Supertest API tests
+src/                 React 19 + Vite client
+  App.tsx            Hash routing, session, listings, bag, checkout orchestration
+  views/             ShowroomView, BrowseView, SellView, AccountView
+  components/        Header, MobileNav, ShowroomStage, DetailDrawer, CartDrawer,
+                     AuthModal, OrderSuccessModal, ConfirmDialog, Toasts, SellPreview…
+  three/             React Three Fiber scene: ShowroomScene, SellPreviewScene,
+                     Stall, Mementos (hand-modelled props), CanvasTexture painters
+  hooks/             Overlay focus trap / Escape / scroll lock, in-view, reduced motion
+  lib/               Fetch wrapper (api.ts), formatting helpers (format.ts)
+  styles/            Design tokens + layered CSS (base, layout, stage, views…)
+public/seed/         Nine hand-drawn SVG illustrations for the seeded finds
+e2e/                 Playwright specs, fixtures and global setup
+```
+
+### API overview
+
+| Method | Path | Notes |
+| --- | --- | --- |
+| `GET` | `/api/health` | `{ ok: true }` |
+| `POST` | `/api/auth/register` · `/login` · `/logout` | Bearer token auth (`Authorization: Bearer …`) |
+| `GET` | `/api/auth/me` | Current user |
+| `GET` | `/api/listings` | Active finds; `?category=&q=&sort=newest\|price-asc\|price-desc&limit=` |
+| `GET` | `/api/listings/:id` | Single listing |
+| `POST` | `/api/listings` | Auth; `multipart/form-data` with 1–5 `images` + fields |
+| `PATCH` | `/api/listings/:id` | Auth + owner; `{ status: 'active' \| 'sold' }`; `409` if sold via order |
+| `DELETE` | `/api/listings/:id` | Auth + owner; returns `409` if sold via order; removes uploaded files |
+| `GET` | `/api/me/listings` | Owner's listings, newest first, with `soldViaOrder` |
+| `POST` | `/api/orders` | Auth; `{ listingIds: string[] }` → simulated order (transactional) |
+| `GET` | `/api/me/orders` | Buyer's orders, newest first |
+
+Validation rules: price is an integer number of cents between **$1** and **$50,000**; title 3–70 characters; description 20–1200; location 2–60; 1–5 photos of JPG, PNG, WEBP or GIF up to 5 MB each; names ≥ 2 characters; passwords ≥ 8 characters. Uploaded files are checked by magic bytes, stored under random UUID names and cleaned up when a listing is removed or a submission is rejected.
+
+Error responses are JSON: `{ "error": "message" }`, with `{ "fields": { … } }` for per-field validation failures. Uploaded files are served from `/uploads` with `nosniff` and a restrictive filename policy.
+
+---
+
+## Design & accessibility notes
+
+- **Visual direction:** warm editorial "sunlit gallery" — cream paper (`#F6EFE3`), ink (`#2A211B`), bright coral accents and a cobalt focus ring. Fraunces (display, self-hosted via Fontsource) paired with Manrope for UI text.
+- **3D:** the showroom and sell preview use React Three Fiber + Drei + Three.js with procedurally painted canvas textures (card art, floor, vinyl medallion) — no external 3D assets or network requests.
+- **Accessibility:** semantic landmarks, skip link, focus-trapped drawers/dialogs with Escape-to-close and scroll lock, visible focus rings, labelled controls, polite live regions for stage metadata and summaries, `aria-hidden` on the decorative canvas, descriptive alt text, AA-contrast text colours, and reduced-motion variants that stop bobbing, swaying and auto-spin.
+- **Responsive:** layouts adapt from wide desktop down to 360 px phones — the ring, header (mobile menu), grids, drawers, modals and the sell preview/form stack all reflow.
+- **Security basics:** no `x-powered-by`, `nosniff`, `X-Frame-Options: DENY`, referrer and permissions policies; JSON body limit; whitelisted sort/category values; parameterised SQL; ownership checks on every mutating listing route.

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Orange mushroom table lamp">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBE9D3"/>
+      <stop offset="1" stop-color="#F3CFB4"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#FFB15A"/>
+      <stop offset="0.45" stop-color="#F47A31"/>
+      <stop offset="1" stop-color="#D64E1E"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6F7378"/>
+      <stop offset="0.25" stop-color="#F4F5F5"/>
+      <stop offset="0.5" stop-color="#B5B9BE"/>
+      <stop offset="0.78" stop-color="#F7F8F8"/>
+      <stop offset="1" stop-color="#7A7E83"/>
+    </linearGradient>
+    <radialGradient id="warmGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFD27A" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#FFB45C" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#FFB45C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="underLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFF4C9"/>
+      <stop offset="0.7" stop-color="#FFD57E"/>
+      <stop offset="1" stop-color="#F6A845"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="430" r="278" fill="#F6DCB1" opacity="0.72"/>
+  <circle cx="400" cy="430" r="278" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity="0.8"/>
+  <circle cx="400" cy="470" r="330" fill="url(#warmGlow)"/>
+
+  <!-- floor shadow -->
+  <ellipse cx="406" cy="806" rx="190" ry="32" fill="#703619" opacity="0.22" filter="url(#soft)"/>
+
+  <!-- lamp glow pool -->
+  <ellipse cx="400" cy="800" rx="250" ry="52" fill="#FFE2A0" opacity="0.55" filter="url(#soft)"/>
+
+  <!-- chrome base -->
+  <ellipse cx="400" cy="784" rx="148" ry="34" fill="#5D5A57"/>
+  <ellipse cx="400" cy="772" rx="148" ry="34" fill="url(#chrome)"/>
+  <ellipse cx="400" cy="768" rx="120" ry="25" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.65"/>
+  <rect x="372" y="628" width="56" height="132" rx="24" fill="url(#chrome)"/>
+  <rect x="386" y="520" width="28" height="126" rx="13" fill="url(#chrome)"/>
+
+  <!-- warm underside -->
+  <ellipse cx="400" cy="548" rx="186" ry="44" fill="url(#underLight)"/>
+  <ellipse cx="400" cy="550" rx="150" ry="30" fill="#FFF4CE" opacity="0.75"/>
+
+  <!-- mushroom shade -->
+  <path d="M206 548 C202 404 294 314 400 314 C506 314 598 404 594 548 C556 580 472 592 400 592 C328 592 244 580 206 548 Z" fill="url(#shade)"/>
+  <path d="M206 548 C250 578 330 592 400 592 C470 592 550 578 594 548" fill="none" stroke="#B33E15" stroke-width="6" opacity="0.45"/>
+  <path d="M262 430 C300 358 366 332 432 330" fill="none" stroke="#FFE0B0" stroke-width="18" stroke-linecap="round" opacity="0.62"/>
+  <path d="M514 398 C540 432 552 472 552 506" fill="none" stroke="#B63C12" stroke-width="10" stroke-linecap="round" opacity="0.25"/>
+  <ellipse cx="332" cy="392" rx="44" ry="24" fill="#FFD9A3" opacity="0.35" transform="rotate(-28 332 392)"/>
+
+  <!-- toggle switch on cord hint -->
+  <path d="M523 782 C590 786 642 792 696 806" fill="none" stroke="#3A2C24" stroke-width="7" stroke-linecap="round"/>
+  <rect x="648" y="792" width="40" height="20" rx="10" fill="#2A211C" transform="rotate(8 668 802)"/>
+  <circle cx="674" cy="795" r="7" fill="#EB5E3B"/>
+
+  <g fill="#FFF9F0">
+    <path d="M128 318 l7 20 20 7 -20 7 -7 20 -7 -20 -20 -7 20 -7z" opacity="0.92"/>
+    <path d="M668 250 l5 15 15 5 -15 5 -5 15 -5 -15 -15 -5 15 -5z" opacity="0.88"/>
+    <path d="M676 474 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z" opacity="0.8"/>
+  </g>
+</svg>

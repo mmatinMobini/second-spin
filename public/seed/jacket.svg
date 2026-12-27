@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Caramel suede chore jacket on a wooden hanger">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7EAD9"/>
+      <stop offset="1" stop-color="#EBD2B8"/>
+    </linearGradient>
+    <linearGradient id="suede" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#D79657"/>
+      <stop offset="0.45" stop-color="#BC763C"/>
+      <stop offset="1" stop-color="#965427"/>
+    </linearGradient>
+    <linearGradient id="suedeSleeve" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C88448"/>
+      <stop offset="1" stop-color="#8C4D24"/>
+    </linearGradient>
+    <linearGradient id="suedeLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E4A669"/>
+      <stop offset="1" stop-color="#BC783D"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A56C3F"/>
+      <stop offset="1" stop-color="#5F381C"/>
+    </linearGradient>
+    <pattern id="nap" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="6" r="2.6" fill="#FFE2BE" opacity="0.2"/>
+      <circle cx="16" cy="15" r="2" fill="#4A250E" opacity="0.18"/>
+      <path d="M10 20 C12 17 15 17 17 19" fill="none" stroke="#FFE2BE" stroke-width="1.6" opacity="0.16"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="470" r="290" fill="#DDE7D4" opacity="0.78"/>
+  <circle cx="400" cy="470" r="290" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity="0.85"/>
+  <ellipse cx="400" cy="838" rx="210" ry="30" fill="#633617" opacity="0.2" filter="url(#soft)"/>
+
+  <!-- hanger -->
+  <path d="M400 128 C400 94 448 92 448 134 C448 154 430 160 420 174" fill="none" stroke="#8F6038" stroke-width="13" stroke-linecap="round"/>
+  <path d="M400 128 C400 94 448 92 448 134 C448 154 430 160 420 174" fill="none" stroke="#D8A874" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <path d="M148 318 C230 278 330 246 400 240 C470 246 570 278 652 318" fill="none" stroke="url(#wood)" stroke-width="30" stroke-linecap="round"/>
+  <path d="M156 310 C236 272 334 242 400 236 C466 242 564 272 644 310" fill="none" stroke="#E0B182" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+  <circle cx="150" cy="318" r="17" fill="#6A4020"/><circle cx="650" cy="318" r="17" fill="#6A4020"/>
+
+  <!-- sleeves behind torso -->
+  <path d="M276 306 C208 322 164 406 146 548 C134 618 138 678 164 708 C186 734 220 722 232 688 C256 614 274 486 292 392 Z" fill="url(#suedeSleeve)"/>
+  <path d="M276 306 C208 322 164 406 146 548 C134 618 138 678 164 708 C186 734 220 722 232 688 C256 614 274 486 292 392 Z" fill="url(#nap)"/>
+  <path d="M524 306 C592 322 636 406 654 548 C666 618 662 678 636 708 C614 734 580 722 568 688 C544 614 526 486 508 392 Z" fill="url(#suedeSleeve)"/>
+  <path d="M524 306 C592 322 636 406 654 548 C666 618 662 678 636 708 C614 734 580 722 568 688 C544 614 526 486 508 392 Z" fill="url(#nap)"/>
+
+  <!-- sleeve cuffs -->
+  <path d="M158 672 C180 666 214 674 232 692 L226 726 C206 742 178 738 158 718 Z" fill="#7C411E"/>
+  <path d="M642 672 C620 666 586 674 568 692 L574 726 C594 742 622 738 642 718 Z" fill="#7C411E"/>
+  <g stroke="#5C2E13" stroke-width="3.5" opacity="0.6">
+    <path d="M168 684 L166 716"/><path d="M182 682 L180 722"/><path d="M198 684 L196 726"/><path d="M214 690 L212 728"/>
+    <path d="M632 684 L634 716"/><path d="M618 682 L620 722"/><path d="M602 684 L604 726"/><path d="M586 690 L588 728"/>
+  </g>
+
+  <!-- torso -->
+  <path d="M400 262 C362 254 318 272 282 288 C258 300 246 332 242 380 L224 756 C222 792 246 818 282 820 L518 820 C554 818 578 792 576 756 L558 380 C554 332 542 300 518 288 C482 272 438 254 400 262 Z" fill="url(#suede)"/>
+  <path d="M400 262 C362 254 318 272 282 288 C258 300 246 332 242 380 L224 756 C222 792 246 818 282 820 L518 820 C554 818 578 792 576 756 L558 380 C554 332 542 300 518 288 C482 272 438 254 400 262 Z" fill="url(#nap)"/>
+
+  <!-- hem band -->
+  <path d="M230 782 C300 798 500 798 570 782 L572 798 C556 822 530 830 518 830 L282 830 C266 828 244 818 228 798 Z" fill="#8F5028"/>
+  <path d="M234 786 C310 800 490 800 566 786" fill="none" stroke="#5C2E13" stroke-width="4" stroke-dasharray="9 7" opacity="0.55"/>
+  <path d="M238 796 C312 810 488 810 562 796" fill="none" stroke="#E2A66C" stroke-width="3" stroke-dasharray="9 7" opacity="0.35"/>
+
+  <!-- front opening + inner shadow -->
+  <path d="M388 330 L414 330 L410 792 L392 792 Z" fill="#6A3B1C"/>
+  <path d="M392 330 L400 330 L398 792 L392 792 Z" fill="#3F210D" opacity="0.65"/>
+
+  <!-- lapels -->
+  <path d="M400 262 L318 292 L340 356 L382 342 L372 396 L400 452 Z" fill="url(#suedeLight)"/>
+  <path d="M400 262 L482 292 L460 356 L418 342 L428 396 L400 452 Z" fill="url(#suedeLight)"/>
+  <path d="M326 300 L340 350 L372 340" fill="none" stroke="#7C411E" stroke-width="4" stroke-linejoin="round" opacity="0.65"/>
+  <path d="M474 300 L460 350 L428 340" fill="none" stroke="#7C411E" stroke-width="4" stroke-linejoin="round" opacity="0.65"/>
+  <path d="M382 342 L372 396 L400 452" fill="none" stroke="#7C411E" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <path d="M418 342 L428 396 L400 452" fill="none" stroke="#7C411E" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- shoulder seams -->
+  <path d="M282 292 C298 296 308 310 314 330" fill="none" stroke="#7C411E" stroke-width="4" stroke-dasharray="8 7" opacity="0.55"/>
+  <path d="M518 292 C502 296 492 310 486 330" fill="none" stroke="#7C411E" stroke-width="4" stroke-dasharray="8 7" opacity="0.55"/>
+
+  <!-- chest pocket -->
+  <path d="M460 462 C486 466 508 466 530 460 L528 534 C514 542 486 542 470 536 Z" fill="url(#suedeLight)"/>
+  <path d="M460 462 C486 466 508 466 530 460" fill="none" stroke="#7C411E" stroke-width="4" stroke-dasharray="8 6" opacity="0.6"/>
+  <path d="M470 536 C486 542 514 542 528 534" fill="none" stroke="#6C3618" stroke-width="3.5" opacity="0.55"/>
+
+  <!-- lower patch pockets -->
+  <rect x="262" y="616" width="110" height="122" rx="16" fill="url(#suedeLight)"/>
+  <rect x="262" y="616" width="110" height="122" rx="16" fill="none" stroke="#7C411E" stroke-width="4" stroke-dasharray="8 7" opacity="0.65"/>
+  <path d="M268 632 H366" stroke="#7C411E" stroke-width="4" opacity="0.45"/>
+  <rect x="432" y="616" width="110" height="122" rx="16" fill="url(#suedeLight)"/>
+  <rect x="432" y="616" width="110" height="122" rx="16" fill="none" stroke="#7C411E" stroke-width="4" stroke-dasharray="8 7" opacity="0.65"/>
+  <path d="M438 632 H536" stroke="#7C411E" stroke-width="4" opacity="0.45"/>
+
+  <!-- buttons -->
+  <g>
+    <circle cx="376" cy="482" r="15" fill="#4A2A16"/><circle cx="376" cy="482" r="9" fill="#2D190C"/><circle cx="372" cy="478" r="3" fill="#9A6A47" opacity="0.7"/>
+    <circle cx="376" cy="562" r="15" fill="#4A2A16"/><circle cx="376" cy="562" r="9" fill="#2D190C"/><circle cx="372" cy="558" r="3" fill="#9A6A47" opacity="0.7"/>
+    <circle cx="376" cy="642" r="15" fill="#4A2A16"/><circle cx="376" cy="642" r="9" fill="#2D190C"/><circle cx="372" cy="638" r="3" fill="#9A6A47" opacity="0.7"/>
+    <circle cx="376" cy="722" r="15" fill="#4A2A16"/><circle cx="376" cy="722" r="9" fill="#2D190C"/><circle cx="372" cy="718" r="3" fill="#9A6A47" opacity="0.7"/>
+  </g>
+
+  <!-- soft suede highlights -->
+  <path d="M276 342 C266 430 262 560 262 724" fill="none" stroke="#FFE4C4" stroke-width="12" stroke-linecap="round" opacity="0.24"/>
+  <path d="M520 396 C528 444 532 492 534 544" fill="none" stroke="#FFE4C4" stroke-width="8" stroke-linecap="round" opacity="0.2"/>
+  <path d="M180 420 C162 490 152 566 152 630" fill="none" stroke="#FFE4C4" stroke-width="9" stroke-linecap="round" opacity="0.22"/>
+
+  <g fill="#FFF9F0">
+    <path d="M112 390 l7 20 20 7 -20 7 -7 20 -7 -20 -20 -7 20 -7z" opacity="0.92"/>
+    <path d="M686 300 l5 15 15 5 -15 5 -5 15 -5 -15 -15 -5 15 -5z" opacity="0.88"/>
+    <path d="M678 610 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z" opacity="0.85"/>
+  </g>
+</svg>

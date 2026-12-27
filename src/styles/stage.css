@@ -1,0 +1,494 @@
+/* ==========================================================================
+   Showroom stage — sunlit CSS studio + frosted controls around the 3D canvas
+   ========================================================================== */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  min-width: 0;
+}
+
+.stage-shell {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 5 / 4.15;
+  border: 1.5px solid rgba(42, 33, 27, 0.14);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background:
+    radial-gradient(58% 46% at 50% 28%, rgba(255, 251, 243, 0.95) 0%, rgba(255, 251, 243, 0) 72%),
+    radial-gradient(42% 42% at 10% 14%, rgba(243, 191, 79, 0.46), rgba(243, 191, 79, 0) 70%),
+    radial-gradient(46% 46% at 94% 22%, rgba(235, 94, 59, 0.18), rgba(235, 94, 59, 0) 70%),
+    linear-gradient(180deg, #fcecd8 0%, #f5d6b4 48%, #e7bb92 100%);
+  box-shadow:
+    0 36px 70px -42px rgba(64, 36, 14, 0.55),
+    0 2px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+/* Soft halo disc painted into the studio backdrop, behind the 3D ring. */
+.stage-shell::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 6%;
+  left: 50%;
+  width: 47%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 34%, #fffaf1 0%, #fbe3c2 58%, rgba(251, 227, 194, 0) 72%);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+/* A whisper of film grain ties the DOM studio and WebGL scene together. */
+.stage-shell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.13;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.stage-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.stage-canvas canvas {
+  touch-action: pan-y;
+}
+
+/* --------------------------------------------------------------------------
+   Loading, error, empty & 2D fallback
+   -------------------------------------------------------------------------- */
+
+.stage-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 2rem 1.5rem 4.5rem;
+  text-align: center;
+}
+
+.stage-loader,
+.stage-state-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 0.55rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 250, 243, 0.82);
+  color: var(--coral-deep);
+  box-shadow: 0 16px 30px -18px rgba(58, 32, 14, 0.5);
+}
+
+.stage-loader svg {
+  animation: spin 2.6s linear infinite;
+}
+
+.stage-state-title {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 40, 'WONK' 1;
+  font-weight: 600;
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+}
+
+.stage-state-text {
+  max-width: 24rem;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.stage-state-button {
+  margin-top: 0.65rem;
+  background: var(--ink);
+  color: var(--ink-inverse);
+  box-shadow: 0 12px 24px -14px rgba(42, 33, 27, 0.7);
+}
+
+.stage-state-button:hover {
+  background: #3a2d24;
+}
+
+.stage-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 4.5rem 1.5rem 5.5rem;
+  text-align: center;
+}
+
+.stage-fallback-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 340px;
+  padding: 0.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+  text-align: left;
+  box-shadow: var(--shadow-md);
+}
+
+.stage-fallback-card img {
+  flex-shrink: 0;
+  width: 82px;
+  height: 96px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.stage-fallback-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.stage-fallback-copy span {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.stage-fallback-copy strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.stage-fallback-copy em {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--coral-deep);
+}
+
+.stage-fallback p {
+  max-width: 26rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Top bar (inside the stage)
+   -------------------------------------------------------------------------- */
+
+.stage-topbar {
+  position: absolute;
+  z-index: 5;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.stage-topbar > * {
+  pointer-events: auto;
+}
+
+.stage-badge,
+.stage-autospin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 34px;
+  padding: 0 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 250, 243, 0.82);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -18px rgba(58, 32, 14, 0.55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.stage-badge-count {
+  margin-left: 0.1rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.stage-badge-label {
+  letter-spacing: 0.01em;
+}
+
+.stage-meta-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.stage-autospin {
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.stage-autospin:hover {
+  border-color: var(--ink);
+  background: var(--paper);
+  transform: translateY(-1px);
+}
+
+.stage-autospin.is-on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ink-inverse);
+}
+
+/* --------------------------------------------------------------------------
+   Frosted control bar
+   -------------------------------------------------------------------------- */
+
+.stage-controls {
+  position: absolute;
+  z-index: 6;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 24px;
+  background: rgba(255, 250, 243, 0.86);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow:
+    0 20px 40px -24px rgba(58, 32, 14, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.stage-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.stage-arrow:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ink-inverse);
+  transform: scale(1.05);
+}
+
+.stage-arrow:disabled {
+  opacity: 0.35;
+}
+
+.stage-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding-inline: 0.2rem;
+}
+
+.stage-meta-top {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  overflow: hidden;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.stage-meta-index {
+  margin-left: auto;
+  padding-left: 0.5rem;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.stage-meta-title {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.stage-meta-price {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.22;
+  color: var(--coral-deep);
+  white-space: nowrap;
+}
+
+.stage-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.stage-details-button {
+  padding: 0.7rem 1.05rem;
+  font-size: 0.87rem;
+}
+
+/* --------------------------------------------------------------------------
+   Category filter chips
+   -------------------------------------------------------------------------- */
+
+.stage-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.48rem 0.82rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 251, 244, 0.72);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+.filter-chip .chip-dot {
+  background: var(--chip-accent, var(--coral));
+}
+
+.filter-chip:hover:not(:disabled):not(.is-active) {
+  border-color: var(--ink);
+  background: var(--paper);
+  transform: translateY(-1px);
+}
+
+.filter-chip.is-active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ink-inverse);
+  box-shadow: 0 10px 20px -14px rgba(42, 33, 27, 0.7);
+}
+
+.filter-chip:disabled {
+  opacity: 0.44;
+}
+
+.chip-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(42, 33, 27, 0.08);
+  color: var(--ink-soft);
+  font-size: 0.71rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.filter-chip.is-active .chip-count {
+  background: rgba(255, 246, 232, 0.18);
+  color: var(--ink-inverse);
+}
+
+.stage-hint {
+  padding-left: 0.15rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Bundle of vintage comic books">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBEFD5"/>
+      <stop offset="1" stop-color="#F3D7B0"/>
+    </linearGradient>
+    <linearGradient id="cobalt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5670EC"/>
+      <stop offset="1" stop-color="#2236AA"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F98966"/>
+      <stop offset="1" stop-color="#D94A2A"/>
+    </linearGradient>
+    <linearGradient id="mustard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FAD36F"/>
+      <stop offset="1" stop-color="#E0A330"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="3" fill="#FFF6E8" opacity="0.6"/>
+      <circle cx="12" cy="12" r="2.2" fill="#FFF6E8" opacity="0.45"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="450" r="286" fill="#F7C9B5" opacity="0.62"/>
+  <circle cx="400" cy="450" r="286" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity="0.8"/>
+  <ellipse cx="400" cy="800" rx="270" ry="44" fill="#61391F" opacity="0.22" filter="url(#soft)"/>
+
+  <!-- back comic -->
+  <g transform="rotate(-15 400 520)">
+    <rect x="212" y="282" width="340" height="464" rx="10" fill="#E7D8BD"/>
+    <rect x="226" y="296" width="316" height="440" rx="8" fill="#FFF6E6"/>
+    <rect x="220" y="278" width="332" height="448" rx="8" fill="url(#coral)"/>
+    <rect x="236" y="294" width="300" height="416" rx="4" fill="none" stroke="#FFF6E8" stroke-width="4" opacity="0.55"/>
+    <rect x="236" y="294" width="300" height="76" fill="#FFF1D8"/>
+    <rect x="252" y="310" width="164" height="22" rx="5" fill="#2A211B"/>
+    <rect x="252" y="340" width="112" height="12" rx="4" fill="#EB5E3B"/>
+    <rect x="444" y="310" width="76" height="42" rx="6" fill="#2F49C9"/>
+    <circle cx="381" cy="512" r="98" fill="#F8CE62"/>
+    <path d="M312 566 C334 486 384 444 452 462 C426 500 414 548 438 606 C394 614 346 600 312 566 Z" fill="#2A211B" opacity="0.82"/>
+    <path d="M448 456 l22 52 56 8 -42 38 10 56 -46 -30 -48 30 10 -56 -42 -38 56 -8z" fill="#FFF6E8" opacity="0.92" transform="translate(6 18) scale(0.6)"/>
+    <rect x="268" y="632" width="110" height="48" rx="6" fill="#2A211B" opacity="0.85"/>
+    <rect x="280" y="644" width="86" height="10" rx="4" fill="#FFF6E8" opacity="0.75"/>
+  </g>
+
+  <!-- middle comic -->
+  <g transform="rotate(1 400 520)">
+    <rect x="212" y="286" width="344" height="468" rx="10" fill="#E8D9BE"/>
+    <rect x="222" y="296" width="330" height="448" rx="8" fill="url(#cobalt)"/>
+    <rect x="238" y="312" width="298" height="416" rx="4" fill="none" stroke="#FFF6E8" stroke-width="4" opacity="0.5"/>
+    <rect x="238" y="312" width="298" height="70" fill="#FFF3DC"/>
+    <rect x="254" y="328" width="146" height="20" rx="5" fill="#2A211B"/>
+    <rect x="254" y="354" width="94" height="11" rx="4" fill="#2F49C9"/>
+    <circle cx="470" cy="336" r="22" fill="#EB5E3B"/>
+    <circle cx="404" cy="530" r="112" fill="url(#dots)" opacity="0.9"/>
+    <circle cx="404" cy="530" r="78" fill="#F8CE62"/>
+    <path d="M314 598 C350 528 424 508 478 544 C492 570 490 606 460 632 C408 652 348 640 314 598 Z" fill="#EB5E3B"/>
+    <path d="M404 468 C420 494 436 504 464 508 C438 520 424 536 416 564 C404 540 386 524 358 518 C386 508 398 492 404 468 Z" fill="#FFF6E8"/>
+    <rect x="270" y="664" width="150" height="44" rx="6" fill="#FFF3DC"/>
+    <rect x="284" y="676" width="122" height="8" rx="4" fill="#2A211B" opacity="0.75"/>
+    <rect x="284" y="690" width="84" height="7" rx="3.5" fill="#2A211B" opacity="0.45"/>
+  </g>
+
+  <!-- front comic -->
+  <g transform="rotate(11 400 530)">
+    <rect x="222" y="288" width="344" height="472" rx="10" fill="#E9DCC4"/>
+    <rect x="232" y="298" width="330" height="454" rx="8" fill="url(#mustard)"/>
+    <rect x="248" y="314" width="298" height="422" rx="4" fill="none" stroke="#2A211B" stroke-width="4" opacity="0.5"/>
+    <rect x="248" y="314" width="298" height="76" fill="#FFF3DC"/>
+    <rect x="264" y="330" width="130" height="22" rx="5" fill="#2A211B"/>
+    <rect x="264" y="358" width="180" height="12" rx="4" fill="#EB5E3B"/>
+    <path d="M560 388 L382 592 L446 602 L334 732 L484 592 L420 580 Z" fill="#2A211B" opacity="0.88"/>
+    <path d="M556 396 L390 584 L448 594 L360 696 L470 594 L412 582 Z" fill="#F8CE62"/>
+    <circle cx="508" cy="658" r="52" fill="#2F49C9"/>
+    <circle cx="508" cy="658" r="34" fill="none" stroke="#FFF3DC" stroke-width="7" opacity="0.85"/>
+    <circle cx="316" cy="440" r="10" fill="#EB5E3B"/>
+    <circle cx="342" cy="462" r="6" fill="#FFF3DC"/>
+    <rect x="268" y="676" width="122" height="38" rx="6" fill="#2A211B" opacity="0.85"/>
+    <rect x="282" y="688" width="94" height="9" rx="4" fill="#FFF3DC" opacity="0.8"/>
+  </g>
+
+  <g fill="#FFF9F0">
+    <path d="M126 300 l7 20 20 7 -20 7 -7 20 -7 -20 -20 -7 20 -7z" opacity="0.92"/>
+    <path d="M674 252 l5 15 15 5 -15 5 -5 15 -5 -15 -15 -5 15 -5z" opacity="0.88"/>
+    <circle cx="666" cy="648" r="7" opacity="0.82"/>
+  </g>
+</svg>

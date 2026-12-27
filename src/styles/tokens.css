@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Second Spin — design tokens
+   A warm, sunlit-gallery palette: cream paper, ink type, coral & gold accents.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --cream: #f6efe3;
+  --cream-deep: #eee2cf;
+  --cream-deeper: #e5d6bf;
+  --paper: #fffbf4;
+  --paper-warm: #fbf4e8;
+  --paper-bright: #fffdf9;
+
+  /* Ink & text — all readable pairs meet WCAG AA on cream / paper */
+  --ink: #2a211b;
+  --ink-soft: #6e5f54;
+  --ink-faint: #97887c;
+  --ink-inverse: #fff6e8;
+
+  /* Lines */
+  --line: rgba(42, 33, 27, 0.11);
+  --line-strong: rgba(42, 33, 27, 0.22);
+  --line-inverse: rgba(255, 246, 232, 0.14);
+
+  /* Brand accents */
+  --coral: #eb5e3b;
+  --coral-deep: #c4431f;
+  --coral-deep-hover: #a93817;
+  --coral-soft: #f9d9cd;
+  --coral-tint: #fcece5;
+  --gold: #f3bf4f;
+  --gold-soft: #f8e6b8;
+  --gold-ink: #7a5208;
+  --sage: #6f8f6b;
+  --sage-soft: #dde7d7;
+  --sage-ink: #2f5a33;
+  --success: #2f7a3d;
+  --success-soft: #d9ecd8;
+  --cobalt: #2f49c9;
+  --teal: #2f8b87;
+  --plum: #9a5bc4;
+  --danger: #b3261e;
+  --danger-ink: #8f1d16;
+  --danger-soft: #fbe9e3;
+
+  /* Focus */
+  --focus: #2f49c9;
+  --focus-soft: rgba(47, 73, 201, 0.24);
+  --focus-inverse: #f3bf4f;
+
+  /* Type */
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, monospace;
+
+  /* Shape & depth */
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(42, 33, 27, 0.06);
+  --shadow-sm: 0 8px 20px -12px rgba(58, 34, 16, 0.28);
+  --shadow-md: 0 20px 44px -24px rgba(58, 34, 16, 0.35);
+  --shadow-lg: 0 36px 80px -34px rgba(50, 28, 12, 0.48);
+  --shadow-coral: 0 12px 26px -12px rgba(196, 67, 31, 0.62);
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(1.1rem, 4vw, 2.75rem);
+  --header-h: 76px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur-mid: 280ms;
+  --dur-slow: 520ms;
+
+  color-scheme: light;
+}

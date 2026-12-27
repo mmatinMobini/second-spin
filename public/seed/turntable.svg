@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Teal suitcase turntable with a vinyl record">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E7F1EC"/>
+      <stop offset="1" stop-color="#C8DFDA"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#3E9E98"/>
+      <stop offset="0.5" stop-color="#2A817D"/>
+      <stop offset="1" stop-color="#1C5F5C"/>
+    </linearGradient>
+    <linearGradient id="tealSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F8B86"/>
+      <stop offset="1" stop-color="#18524F"/>
+    </linearGradient>
+    <linearGradient id="tealLid" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#49A8A1"/>
+      <stop offset="1" stop-color="#236F6B"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7DC8B"/>
+      <stop offset="0.5" stop-color="#D6A63F"/>
+      <stop offset="1" stop-color="#9A6E1E"/>
+    </linearGradient>
+    <radialGradient id="vinyl" cx="0.38" cy="0.32" r="0.82">
+      <stop offset="0" stop-color="#4B4A50"/>
+      <stop offset="0.4" stop-color="#202024"/>
+      <stop offset="1" stop-color="#0B0B0E"/>
+    </radialGradient>
+    <linearGradient id="lidInset" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAEEDB"/>
+      <stop offset="1" stop-color="#E7D3B5"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="17"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="400" cy="450" r="286" fill="#F5D6AE" opacity="0.72"/>
+  <circle cx="400" cy="450" r="286" fill="none" stroke="#FFF9F0" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity="0.85"/>
+  <ellipse cx="400" cy="800" rx="270" ry="42" fill="#174341" opacity="0.24" filter="url(#soft)"/>
+
+  <!-- lid propped open -->
+  <g transform="rotate(-3 400 470)">
+    <rect x="174" y="272" width="452" height="252" rx="38" fill="url(#tealLid)"/>
+    <rect x="198" y="296" width="404" height="204" rx="24" fill="url(#lidInset)"/>
+    <rect x="198" y="296" width="404" height="204" rx="24" fill="none" stroke="#C7AE88" stroke-width="4" opacity="0.7"/>
+    <!-- speakers -->
+    <g>
+      <circle cx="286" cy="398" r="68" fill="#2A2522"/>
+      <circle cx="286" cy="398" r="54" fill="#3B3531"/>
+      <circle cx="286" cy="398" r="34" fill="none" stroke="#5A524C" stroke-width="4"/>
+      <circle cx="286" cy="398" r="16" fill="#201C1A"/>
+      <circle cx="272" cy="382" r="9" fill="#FFF6E8" opacity="0.22"/>
+      <circle cx="514" cy="398" r="68" fill="#2A2522"/>
+      <circle cx="514" cy="398" r="54" fill="#3B3531"/>
+      <circle cx="514" cy="398" r="34" fill="none" stroke="#5A524C" stroke-width="4"/>
+      <circle cx="514" cy="398" r="16" fill="#201C1A"/>
+      <circle cx="500" cy="382" r="9" fill="#FFF6E8" opacity="0.22"/>
+    </g>
+    <!-- center badge -->
+    <circle cx="400" cy="398" r="28" fill="#EB5E3B"/>
+    <circle cx="400" cy="398" r="14" fill="none" stroke="#FFF6E8" stroke-width="4" opacity="0.85"/>
+    <circle cx="400" cy="398" r="4" fill="#FFF6E8"/>
+    <!-- hinges -->
+    <rect x="280" y="506" width="66" height="22" rx="8" fill="url(#brass)"/>
+    <rect x="454" y="506" width="66" height="22" rx="8" fill="url(#brass)"/>
+  </g>
+
+  <!-- base top surface -->
+  <path d="M158 522 C160 490 200 470 280 468 L520 468 C600 470 640 490 642 522 L642 560 L158 560 Z" fill="#3A9A94"/>
+  <rect x="158" y="528" width="484" height="226" rx="42" fill="url(#tealSide)"/>
+  <rect x="158" y="524" width="484" height="236" rx="42" fill="url(#teal)"/>
+
+  <!-- top deck -->
+  <ellipse cx="400" cy="524" rx="240" ry="54" fill="#43A39C" opacity="0.45"/>
+  <!-- platter / record -->
+  <ellipse cx="386" cy="548" rx="170" ry="74" fill="#0D3D3A"/>
+  <ellipse cx="386" cy="540" rx="164" ry="70" fill="url(#vinyl)"/>
+  <ellipse cx="386" cy="540" rx="142" ry="59" fill="none" stroke="#5D5B62" stroke-width="2.5" opacity="0.65"/>
+  <ellipse cx="386" cy="540" rx="120" ry="49" fill="none" stroke="#47454C" stroke-width="2.5" opacity="0.7"/>
+  <ellipse cx="386" cy="540" rx="98" ry="39" fill="none" stroke="#5D5B62" stroke-width="2.5" opacity="0.55"/>
+  <ellipse cx="386" cy="540" rx="62" ry="25" fill="#EB5E3B"/>
+  <ellipse cx="386" cy="540" rx="40" ry="16" fill="none" stroke="#FFF6E8" stroke-width="3" opacity="0.75"/>
+  <ellipse cx="386" cy="540" rx="7" ry="4" fill="#18110D"/>
+  <path d="M270 512 C306 486 368 474 428 480" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.32"/>
+  <path d="M486 566 C454 588 408 598 360 596" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.18"/>
+
+  <!-- tonearm -->
+  <g>
+    <ellipse cx="592" cy="540" rx="30" ry="15" fill="#D9B25A"/>
+    <ellipse cx="592" cy="534" rx="24" ry="11" fill="url(#brass)"/>
+    <circle cx="592" cy="532" r="10" fill="#7B5A1C"/>
+    <path d="M592 532 C560 520 522 518 480 532" fill="none" stroke="#E9E7E1" stroke-width="9" stroke-linecap="round"/>
+    <path d="M592 532 C560 520 522 518 480 532" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+    <rect x="454" y="522" width="34" height="24" rx="8" fill="#2A2522" transform="rotate(14 471 534)"/>
+    <circle cx="462" cy="542" r="4" fill="#EB5E3B"/>
+  </g>
+
+  <!-- front panel details -->
+  <rect x="196" y="620" width="62" height="18" rx="9" fill="#185956" opacity="0.7"/>
+  <text x="227" y="634" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#F5E9D6">33</text>
+  <rect x="278" y="620" width="62" height="18" rx="9" fill="#185956" opacity="0.7"/>
+  <text x="309" y="634" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#F5E9D6">45</text>
+  <circle cx="566" cy="630" r="18" fill="#1B5B58"/>
+  <circle cx="566" cy="630" r="11" fill="url(#brass)"/>
+  <circle cx="436" cy="672" r="30" fill="none" stroke="#1D6561" stroke-width="3" opacity="0.8"/>
+  <path d="M436 652 v40 M416 672 h40" stroke="#F5E9D6" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- brass corner protectors -->
+  <path d="M158 704 C158 740 178 760 204 760 L236 760 L236 716 L204 716 C190 716 184 706 184 690 L184 668 L158 668 Z" fill="url(#brass)"/>
+  <path d="M642 704 C642 740 622 760 596 760 L564 760 L564 716 L596 716 C610 716 616 706 616 690 L616 668 L642 668 Z" fill="url(#brass)"/>
+  <circle cx="180" cy="740" r="4" fill="#7B5A1C"/><circle cx="620" cy="740" r="4" fill="#7B5A1C"/>
+
+  <!-- latches -->
+  <rect x="270" y="728" width="72" height="44" rx="12" fill="url(#brass)"/>
+  <rect x="282" y="740" width="48" height="10" rx="5" fill="#8C641E" opacity="0.65"/>
+  <rect x="458" y="728" width="72" height="44" rx="12" fill="url(#brass)"/>
+  <rect x="470" y="740" width="48" height="10" rx="5" fill="#8C641E" opacity="0.65"/>
+
+  <!-- front handle -->
+  <path d="M352 770 C352 792 368 802 400 802 C432 802 448 792 448 770" fill="none" stroke="url(#brass)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M366 780 C372 792 384 796 400 796" fill="none" stroke="#FFF1C2" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- feet -->
+  <rect x="212" y="770" width="44" height="22" rx="10" fill="#153F3D"/>
+  <rect x="544" y="770" width="44" height="22" rx="10" fill="#153F3D"/>
+
+  <!-- highlight sweep -->
+  <path d="M188 566 C260 552 300 554 344 560" fill="none" stroke="#8FD6CF" stroke-width="10" stroke-linecap="round" opacity="0.35"/>
+
+  <g fill="#FFF9F0">
+    <path d="M124 310 l7 20 20 7 -20 7 -7 20 -7 -20 -20 -7 20 -7z" opacity="0.92"/>
+    <path d="M678 246 l5 15 15 5 -15 5 -5 15 -5 -15 -15 -5 15 -5z" opacity="0.88"/>
+    <circle cx="676" cy="650" r="7" opacity="0.82"/>
+  </g>
+</svg>
