@@ -70,6 +70,9 @@ export function Footer({ onNavigate, onBrowseCategory }: FooterProps) {
 
       <div className="container footer-bottom">
         <span>© 2026 Second Spin. Made for second chances.</span>
+        <span className="footer-version" title="App version (from package.json)">
+          v{__APP_VERSION__}
+        </span>
         <span>Pre-loved only · No middlemen · No new stuff made</span>
       </div>
     </footer>

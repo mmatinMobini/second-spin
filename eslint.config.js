@@ -50,7 +50,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['server/**/*.ts', 'shared/**/*.ts', '*.config.{js,ts}'],
+    files: ['server/**/*.ts', 'shared/**/*.ts', 'scripts/**/*.ts', '*.config.{js,ts}'],
     languageOptions: {
       ecmaVersion: 2023,
       globals: globals.node,
