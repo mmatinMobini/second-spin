@@ -1,7 +1,7 @@
 {
   "name": "second-spin",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "description": "Second Spin — a 3D marketplace for pre-loved things.",
   "scripts": {
