@@ -35,23 +35,6 @@ export function randomId(prefix: string, bytes = 6): string {
   return `${prefix}_${randomBytes(bytes).toString('hex')}`;
 }
 
-const IMAGE_SIGNATURES: Record<string, (buffer: Buffer) => boolean> = {
-  'image/jpeg': (buffer) => buffer.length > 2 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff,
-  'image/png': (buffer) =>
-    buffer.length > 7 &&
-    buffer.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])),
-  'image/gif': (buffer) => {
-    const header = buffer.subarray(0, 6).toString('ascii');
-    return header === 'GIF87a' || header === 'GIF89a';
-  },
-  'image/webp': (buffer) =>
-    buffer.length > 11 &&
-    buffer.subarray(0, 4).toString('ascii') === 'RIFF' &&
-    buffer.subarray(8, 12).toString('ascii') === 'WEBP',
-};
-
-/** Confirms that the uploaded bytes really match the declared image type. */
-export function hasValidImageSignature(mimeType: string, header: Buffer): boolean {
-  const check = IMAGE_SIGNATURES[mimeType];
-  return check ? check(header) : false;
-}
+// Image signature checks live in shared/images.ts so the browser-only demo
+// backend can apply the exact same rules.
+export { hasValidImageSignature } from '../shared/images';

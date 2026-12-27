@@ -2,7 +2,7 @@
 
 All notable changes to Second Spin are documented in this file.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (`MAJOR.MINOR.PATCH`). New entries are added by `npm run release:patch|minor|major`.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (`MAJOR.MINOR.PATCH`). Releases are cut automatically on `main` from Conventional Commits (or by hand with `npm run release:patch|minor|major`), and each release adds its dated section below.
 
 ## [Unreleased]
 

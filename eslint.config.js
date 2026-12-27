@@ -57,13 +57,13 @@ export default tseslint.config(
     },
   },
   {
-    files: ['e2e/**/*.ts', 'vitest.config.ts', 'playwright.config.ts'],
+    files: ['e2e/**/*.ts', 'e2e-demo/**/*.ts', 'vitest.config.ts', 'playwright.config.ts', 'playwright.demo.config.ts'],
     languageOptions: {
       globals: globals.node,
     },
   },
   {
-    files: ['src/**/*.tsx', 'server/**/*.ts', 'e2e/**/*.ts'],
+    files: ['src/**/*.tsx', 'server/**/*.ts', 'e2e/**/*.ts', 'e2e-demo/**/*.ts'],
     rules: {
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
     },
