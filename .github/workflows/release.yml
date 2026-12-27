@@ -1,0 +1,92 @@
+name: Auto release
+
+# Every push to main runs CI first. When that CI run succeeds, this workflow
+# reads the Conventional Commits since the last vX.Y.Z tag, picks the SemVer
+# bump, updates package.json + CHANGELOG.md, commits "chore(release): vX.Y.Z",
+# tags and pushes it, publishes the GitHub Release, and then refreshes the
+# GitHub Pages demo. It can also be dispatched by hand to force a bump.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump (auto reads Conventional Commits since the last tag)
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+      message:
+        description: Optional changelog / release note message (blank builds one from the commits)
+        type: string
+        default: ''
+
+# GITHUB_TOKEN needs to push the release commit and tag and create the Release.
+permissions:
+  contents: write
+
+# Never run two releases at once; queue instead of cancelling a release midway.
+concurrency:
+  group: auto-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Version bump, changelog, tag & GitHub Release
+    # Only react to successful push builds of main — never to pull requests.
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      released: ${{ steps.plan.outputs.release }}
+      version: ${{ steps.plan.outputs.next }}
+    steps:
+      - name: Check out main (with tags and full history)
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Work out the next version
+        id: plan
+        env:
+          BUMP: ${{ github.event.inputs.bump || 'auto' }}
+          MESSAGE: ${{ github.event.inputs.message || '' }}
+        run: node scripts/release-plan.ts --bump "$BUMP" --message "$MESSAGE"
+
+      - name: Configure git author
+        if: steps.plan.outputs.release == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Cut the release
+        if: steps.plan.outputs.release == 'true'
+        env:
+          BUMP: ${{ steps.plan.outputs.bump }}
+          MESSAGE: ${{ steps.plan.outputs.message }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/release.ts "$BUMP" --message "$MESSAGE"
+
+  deploy-demo:
+    name: Deploy browser demo to GitHub Pages
+    needs: release
+    if: needs.release.outputs.released == 'true'
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

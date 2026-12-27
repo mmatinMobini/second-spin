@@ -122,3 +122,87 @@ export function releaseNotes(options: { version: string; message: string; slug: 
     '',
   ].join('\n');
 }
+
+// ---------------------------------------------------------------------------
+// Automatic releases from commit subjects (Conventional Commits)
+// ---------------------------------------------------------------------------
+
+export type BumpKind = 'patch' | 'minor' | 'major';
+
+export interface ReleaseCommit {
+  subject: string;
+  body?: string;
+}
+
+export interface ConventionalCommit {
+  type: string;
+  scope: string | null;
+  breaking: boolean;
+  description: string;
+}
+
+/** Matches the commit a release command creates (`chore(release): vX.Y.Z`). */
+export function isReleaseCommit(subject: string): boolean {
+  return /^chore\(release\):/i.test(subject.trim());
+}
+
+function isMergeCommit(subject: string): boolean {
+  return /^Merge\s/.test(subject.trim());
+}
+
+/** Parses `type(scope)!: description`; returns null for non-conventional subjects. */
+export function parseConventionalCommit(subject: string): ConventionalCommit | null {
+  const match = /^(?<type>[A-Za-z]+)(?:\((?<scope>[^()]+)\))?(?<breaking>!)?:\s+(?<description>.+)$/.exec(subject.trim());
+  if (!match?.groups) return null;
+  return {
+    type: match.groups.type.toLowerCase(),
+    scope: match.groups.scope?.trim() || null,
+    breaking: Boolean(match.groups.breaking),
+    description: match.groups.description.trim(),
+  };
+}
+
+/** A commit is breaking with `type!:` in its subject or a BREAKING CHANGE footer. */
+export function isBreakingCommit(commit: ReleaseCommit): boolean {
+  if (parseConventionalCommit(commit.subject)?.breaking) return true;
+  return /(?:^|\n)BREAKING[ -]CHANGE:\s*\S/.test(commit.body ?? '');
+}
+
+/**
+ * Works out the SemVer bump implied by the commits since the last release:
+ * breaking changes -> major, `feat` -> minor, anything else -> patch.
+ * Merge and release commits are ignored; null means there is nothing to release.
+ */
+export function inferBumpFromCommits(commits: readonly ReleaseCommit[]): BumpKind | null {
+  let bump: BumpKind | null = null;
+  for (const commit of commits) {
+    const subject = commit.subject.trim();
+    if (!subject || isReleaseCommit(subject) || isMergeCommit(subject)) continue;
+    if (isBreakingCommit(commit)) return 'major';
+    if (parseConventionalCommit(subject)?.type === 'feat') bump = 'minor';
+    else if (bump === null) bump = 'patch';
+  }
+  return bump;
+}
+
+/**
+ * Turns commit subjects into tidy changelog/release-note lines: conventional
+ * prefixes are dropped, the first letter is capitalised, breaking changes are
+ * flagged, and merge/release commits plus duplicates are skipped.
+ */
+export function releaseMessageFromCommits(commits: readonly ReleaseCommit[]): string {
+  const bullets: string[] = [];
+  const seen = new Set<string>();
+  for (const commit of commits) {
+    const subject = commit.subject.trim();
+    if (!subject || isReleaseCommit(subject) || isMergeCommit(subject)) continue;
+    const parsed = parseConventionalCommit(subject);
+    const raw = parsed ? parsed.description : subject;
+    const description = raw.charAt(0).toUpperCase() + raw.slice(1);
+    const bullet = `${isBreakingCommit(commit) ? '**Breaking:** ' : ''}${description}`;
+    if (seen.has(bullet)) continue;
+    seen.add(bullet);
+    bullets.push(bullet);
+  }
+  return bullets.join('\n');
+}

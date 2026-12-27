@@ -4,7 +4,7 @@ import {
   LISTING_LIMITS,
   type CategoryId,
   type ConditionId,
-} from '../shared/catalog';
+} from './catalog';
 
 export type FieldErrors = Record<string, string>;
 

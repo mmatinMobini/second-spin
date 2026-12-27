@@ -23,7 +23,8 @@ import {
   listOrdersForBuyer,
   updateListingStatus,
 } from './repository';
-import { createSessionToken, hasValidImageSignature, hashPasswordSync, verifyPasswordSync } from './security';
+import { hasValidImageSignature } from '../shared/images';
+import { createSessionToken, hashPasswordSync, verifyPasswordSync } from './security';
 import {
   UploadValidationError,
   validateListingInput,
@@ -31,7 +32,7 @@ import {
   validateOrderInput,
   validateRegisterInput,
   type FieldErrors,
-} from './validation';
+} from '../shared/validation';
 
 type AuthedRequest = Request & { user?: AuthUser };
 
