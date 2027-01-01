@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.1] — 2027-01-01
+
+- Add MIT license
+
 ## [1.2.0] — 2026-12-27
 
 - Document automatic releases and the GitHub Pages demo
